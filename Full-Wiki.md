@@ -11,6 +11,7 @@ To learn more about me check out my [blog](https://ayushenergyproject.weebly.com
 2. Run Main.py
 3. Wait for 30 seconds for buffer/reload/connectivity time
 4. Open index.html in your browser
+
 **Note - file index.html would be the start up file for any apache configuration and documentroot would be .py**
 
 ## About the Application
