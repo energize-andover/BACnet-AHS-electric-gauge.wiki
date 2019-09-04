@@ -2,16 +2,15 @@
 
 Hi!
 
-I'm Ayush Zenith. A high school sophomore from Andover High School, Andover, Massachusetts and this page is about an application I built with the help of a friend, Samar Seth.
+I'm Ayush Zenith. A high school sophomore from Andover High School, Andover, Massachusetts and this page is about an application I built for Andover High with Energize Andover
 
-To learn more about me check out my [blog](https://ayushenergyproject.weebly.com/).
+To learn more about me check out my [Website](https://ayushzenith.tech/).
 
 ## How to run the server
 1. Clone or Download BACnet-AHS-electric-gauge
 2. Run Main.py
 3. Wait for 30 seconds for buffer/reload/connectivity time
 4. Open index.html in your browser
-
 **Note - file index.html would be the start up file for any apache configuration and documentroot would be .py**
 
 ## About the Application
@@ -32,6 +31,7 @@ The application in its current stage basically a live gauge for monitering elect
 1. kW(Kilowatt)
 2. kWh(Kilowatt hour)(Starts to calculate the kWh since the server has been running)
 3. Cost $$(Cost in dollars)(Starts to calculate the dollars since the server has been running)
+4. kWh(Kilowatt hour) hourly for school hours(Still in testing)
 
 ### What are the technologies implimented
 1. Python
@@ -42,6 +42,8 @@ The application in its current stage basically a live gauge for monitering elect
 6. SVG
 7. Pandas
 8. Pygal
+9. AJAX
+10. JQuery
 
 ## In depth explanations of each file
 1. Main.py
@@ -50,6 +52,7 @@ The application in its current stage basically a live gauge for monitering elect
   * Main.py has a function called 'myFunction()' that takes in a String. The String being the location and the unit the user would like their data from the BACnet server.
     * Ex-"Main (kWh)"
   * Main.py takes the values the BACnet server returns and uses the pygal library to generate half solid gauges.
+  * Main.py also takes in values every hour from 6 am - 3 pm to generate a gauge for kWh hourly school usage
   * The pygal library then take the values and generates a .svg file with the solid gauges in it.
 2. bacnet_gateway_requests.py
   * This is just one of the files that the BACnet API needs
@@ -60,7 +63,7 @@ The application in its current stage basically a live gauge for monitering elect
   * This file in named index.html for easy configuration with apache
   * This file is shows the electricity used in kilowatts
   * Noteable things about the file:
-    * the line ```<meta http-equiv="refresh" content="15">``` forces the html page refresh every 15 seconds to refresh the data it has
+    * Using AJAX and JQuery to refresh only the svg object
     * There are 3 buttons on the side with functions:
       * kW opens up index.html
       * kWh opens up kWh.html
@@ -71,7 +74,7 @@ The application in its current stage basically a live gauge for monitering elect
   * This file in named kWh.html because it shows the electricity used in kilowatt hours
   * It starts to calculate kWh used since Main.py started to run
   * Noteable things about the file:
-    * the line ```<meta http-equiv="refresh" content="15">``` forces the html page refresh every 15 seconds to refresh the data it has
+    * Using AJAX and JQuery to refresh only the svg object
     * There are 3 buttons on the side with functions:
       * kW opens up index.html
       * kWh opens up kWh.html
@@ -82,7 +85,7 @@ The application in its current stage basically a live gauge for monitering elect
   * This file in named dollars.html because it shows the electricity used in dollars or cost
   * It starts to calculate cost used since Main.py started to run
   * Noteable things about the file:
-    * the line ```<meta http-equiv="refresh" content="15">``` forces the html page refresh every 15 seconds to refresh the data it has
+    * Using AJAX and JQuery to refresh only the svg object
     * There are 3 buttons on the side with functions:
       * kW opens up index.html
       * kWh opens up kWh.html
@@ -118,8 +121,13 @@ The application in its current stage basically a live gauge for monitering elect
 
 ## Support or Contact
 
+Credits
+* Ayush Zenith - [Website](https://ayushzenith.tech/)
+* Daniel Ivanovich - [Website](https://www.ivanovich.us/)
+* Samar Seth
+  
+
 Contact me
 * Ayush Zenith
   * ayushp.zenith@gmail.com
-  * [blog](https://ayushenergyproject.weebly.com/).
-
+  * [Website](https://ayushzenith.tech/)
